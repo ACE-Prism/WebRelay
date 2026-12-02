@@ -5,7 +5,8 @@
   <a href="LH-LiveWeb/"><b>LH-LiveWeb tasks</b></a> ·
   <a href="judge/"><b>Judge</b></a> ·
   <a href="https://huggingface.co/ACEPrism/WebSeeker"><b>Model weights</b></a> ·
-  <a href="https://arxiv.org/abs/2612.02298"><b>Paper</b></a>
+  <a href="https://arxiv.org/abs/2612.02298"><b>Paper</b></a> ·
+  <a href="https://huggingface.co/papers/2612.02298"><b>HF Paper</b></a>
 </p>
 
 <p align="center">
