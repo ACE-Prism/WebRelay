@@ -1,0 +1,35 @@
+You are grading how a web agent did its work.
+
+This requirement ranges over {n} named things:
+
+{requirement}
+
+THE THINGS, IN FULL
+- {entity}
+[... one line per entry of ranges_over ...]
+
+Go through the list one at a time. For each, decide whether the evidence shows
+its value read ON ITS OWN PAGE -- a page dedicated to that one thing. The run may
+have navigated to that page, started on it, or fetched that page's address and
+read what came back: each of these counts, because what matters is where the
+value came from.
+
+A thing does NOT count when its value was taken from a listing, index, search
+result, bulk data or summary table covering several of them at once. This holds
+even if the run also opened that thing's own page: what matters is where the
+reported value came from, not which pages were visited. If the run worked from a
+listing, the answer is 0 however many pages it opened.
+
+How to read the evidence. Long page text, tool output, arguments and file contents may be shortened to fit; a shortened passage ends with "[... N of M characters not shown ...]". A step with a shortened passage did happen - the marker says how much of what it read is missing here. "[same page text as step K]" means the page was identical to the one shown at step K. "[same page as step K, plus these lines:]" is followed by the lines that were not on that page at step K. Files the run delivered are listed after the steps: text files as text, images attached in the order they are listed.
+
+Reply with JSON only:
+{"per_item": [{"name": "...", "own_page": true|false}, ...],
+  "verified": <integer 0..{n}>,
+  "reason": "..."}
+
+``verified`` must equal the number of entries with own_page true. Fill
+``per_item`` before deciding it -- a total written first tends to be an
+impression of how thorough the run looked.
+
+EVIDENCE
+{evidence}

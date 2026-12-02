@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lh-liveweb-judge"
+version = "0.1.0"
+description = "The LH-LiveWeb judge: grades a recorded browsing attempt on artifact, process and answer."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+    "httpx>=0.27",
+    "jsonschema>=4.21",
+    "referencing>=0.33",
+    "pydantic>=2.6",
+    "Pillow>=10",
+    "pymupdf>=1.24",
+    "cairosvg>=2.7",
+    "pypdf>=4",
+]
+
+[project.scripts]
+lh-liveweb-judge = "lh_liveweb_judge.cli:main"
+
+[tool.setuptools]
+packages = ["lh_liveweb_judge", "lh_liveweb_judge.schemas"]
+
+[tool.setuptools.package-data]
+"lh_liveweb_judge.schemas" = ["*.json"]

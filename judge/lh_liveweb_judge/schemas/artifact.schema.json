@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lh-liveweb.invalid/schemas/artifact.schema.json",
+  "type": "object",
+  "required": ["schema_version", "artifact_id", "run_id", "task_id", "path", "role", "source"],
+  "properties": {
+    "schema_version": {"const": "artifact/v1"},
+    "artifact_id": {"type": "string", "minLength": 1},
+    "run_id": {"type": "string", "minLength": 1},
+    "task_id": {"type": "string", "minLength": 1},
+    "rollout_id": {"type": ["string", "null"]},
+    "path": {"type": "string", "minLength": 1},
+    "role": {"enum": ["user_deliverable", "harness_evidence", "observation_evidence", "workspace_state", "runtime_log"]},
+    "source": {"type": "string", "minLength": 1},
+    "media_type": {"type": ["string", "null"]},
+    "size_bytes": {"type": ["integer", "null"], "minimum": 0},
+    "sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+    "produced_by": {"type": ["object", "null"]},
+    "metadata": {"type": "object"}
+  },
+  "additionalProperties": false
+}

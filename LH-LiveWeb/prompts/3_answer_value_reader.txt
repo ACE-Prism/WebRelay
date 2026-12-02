@@ -1,0 +1,23 @@
+You are reading what a web agent delivered for a task. For each item listed, copy the value the delivered result states. You are not grading: do not judge whether a value is right.
+
+THE TASK
+{goal}
+
+WHAT TO COPY
+- {field_id}: {entity} -- {what} [{unit}]
+[... one line per answer-key field ...]
+
+Rules:
+- Copy each value exactly as the result writes it, with its unit, sign and number format. Do not compute, convert, round or correct anything.
+- A value counts for a thing only if the result clearly gives it for that same thing. A shortened name of the same thing counts (for example "Classic Sandwich" for "Classic Sandwich Bread"). A different thing with a similar name does not (for example "Golden Buttermilk Loaf" is not "Buttermilk Bread"): write null for it.
+- If the result states a unit or scale once for a whole column, axis or table header (for example "Headline figure (USD billions)"), write it with each value (for example "18.3 billion"); copy the number itself exactly.
+- For a value that is a pair of coordinates, also give "lat" and "lon" as numbers, as the result states them. In GeoJSON the order is [longitude, latitude]. Do not fix coordinates that look wrong.
+- "label" is the name the result gives the thing, copied exactly.
+- "quote" is the shortest passage of the result that holds the value and the name it is given against, copied exactly. For an image, say where in the image the value appears instead.
+- If the result gives no value for an item, write null for "reported".
+
+Reply with JSON only, one entry per item listed:
+{"fields": [{"field_id": "...", "label": "..." or null, "reported": "..." or null, "lat": number or null, "lon": number or null, "quote": "..." or null}]}
+
+THE DELIVERED RESULT
+{deliverable}

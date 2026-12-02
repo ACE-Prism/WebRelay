@@ -1,0 +1,12 @@
+LH-LiveWeb tasks and judge data
+
+Copyright (c) 2026 the LH-LiveWeb authors
+
+The contents of this directory (cases.jsonl, cases.schema.json, benchmark.json,
+judge_config.json, JUDGING.md, README.md and prompts/) are licensed under the Creative Commons
+Attribution 4.0 International License
+(CC BY 4.0). To view a copy of this license, visit
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+Websites named in the tasks are the property of their respective owners; their content is
+subject to the owners' terms and is not licensed by this release.

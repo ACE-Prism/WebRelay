@@ -1,0 +1,18 @@
+You are checking what a website showed a web agent while it worked. Below are the steps the agent took on {domains}, with what each step returned. For each item listed, find the value of the stated quantity as the site showed it to the agent.
+
+WHAT TO FIND
+- {field_id}: {entity} (its own page: {entity_url}; also called: {aliases}) -- {what} [{unit}]
+[... one line per field that needs trajectory evidence ...]
+
+Rules:
+- Each step shows the arguments of the call (what the agent sent: an address, text it typed, the source of a script it ran) and what the call returned. Take values only from what a call returned. A value that appears only in the arguments was written by the agent and does not count.
+- When the call ran a script on the page, what the script returned counts as what the site showed, including values the script picked out of the page, reshaped into JSON, lists or tables, or counted there.
+- Give the value exactly as the step returned it, the number of that step, and a quote copied exactly from what that step returned. The quote must contain the value, and also the thing's name unless the step is the thing's own page: copy enough of it - the whole row, line or JSON object - for the name and the value to be in it.
+- If the site showed different values for the same thing at different steps, give the last one.
+- Write null only when no step's returned content shows the value. A value is not missing because it reached the agent through a script.
+
+Reply with JSON only, one entry per item listed:
+{"fields": [{"field_id": "...", "shown": "..." or null, "step": integer or null, "quote": "..." or null}]}
+
+STEPS ON {domains}
+{steps}

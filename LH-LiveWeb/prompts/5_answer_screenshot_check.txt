@@ -1,0 +1,5 @@
+This is a screenshot of a page on {domains} that a web agent was looking at. What does it show as {what} for {entity}?
+
+Answer only from what the screenshot shows. If it does not show that value for {entity}, write null.
+
+Reply with JSON only: {"shown": "..." or null, "entity_visible": true or false}

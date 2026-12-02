@@ -1,0 +1,363 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LH-LiveWeb case",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "task_id",
+    "task",
+    "judge_data"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "lh-liveweb-case/v1"
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "^lh-[0-9]{3}$"
+    },
+    "task": {
+      "description": "Everything the agent is shown.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "goal",
+        "start_url",
+        "allowed_domains",
+        "max_steps",
+        "categories"
+      ],
+      "properties": {
+        "goal": {
+          "type": "string",
+          "minLength": 1
+        },
+        "start_url": {
+          "type": "string",
+          "pattern": "^https?://"
+        },
+        "allowed_domains": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "max_steps": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "categories": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "judge_data": {
+      "description": "Private to the grader; never shown to the agent.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rubric",
+        "ranges_over",
+        "expected_artifacts",
+        "canary"
+      ],
+      "properties": {
+        "rubric": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "ranges_over": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "expected_artifacts": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "image",
+              "geojson",
+              "csv",
+              "md"
+            ]
+          }
+        },
+        "answer_key": {
+          "description": "The values the task asks for and how each is compared. Absent for a task graded on the artifact and process layers only.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "gold_version",
+            "source_domains",
+            "entities",
+            "fields"
+          ],
+          "properties": {
+            "gold_version": {
+              "description": "The answer-key release this key belongs to.",
+              "type": "string",
+              "minLength": 1
+            },
+            "source_domains": {
+              "description": "The site the values are read on. Evidence from the trajectory counts only from these hosts.",
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1
+            },
+            "entities": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "entity",
+                  "aliases",
+                  "entity_url"
+                ],
+                "properties": {
+                  "entity": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "aliases": {
+                    "description": "Other names the site or a deliverable may use for it.",
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "entity_url": {
+                    "description": "The entity's own page, if it has one.",
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "pattern": "^https?://"
+                  }
+                }
+              }
+            },
+            "fields": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "description": "One value the task asks for.",
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "field_id",
+                      "entity",
+                      "what",
+                      "value_type",
+                      "unit",
+                      "resolution",
+                      "tolerance",
+                      "volatile",
+                      "expected",
+                      "alternatives"
+                    ],
+                    "properties": {
+                      "field_id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "entity": {
+                        "description": "The entity the value belongs to; one of `entities[].entity`.",
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "what": {
+                        "description": "The quantity, in words.",
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "value_type": {
+                        "enum": [
+                          "number",
+                          "percent",
+                          "money",
+                          "date",
+                          "string",
+                          "coordinate"
+                        ]
+                      },
+                      "unit": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "resolution": {
+                        "description": "The step at which the page displays the value; numbers are compared at it.",
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "exclusiveMinimum": 0
+                      },
+                      "tolerance": {
+                        "description": "For a coordinate, the distance in km within which it matches; otherwise an absolute tolerance.",
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "minimum": 0
+                      },
+                      "volatile": {
+                        "description": "True for a value that moves (a rating, a price, a count). It has no expected value and is right only when it matches what the named site showed the run.",
+                        "type": "boolean"
+                      },
+                      "expected": {
+                        "description": "The value, or null for a volatile field. A coordinate is [latitude, longitude].",
+                        "oneOf": [
+                          {
+                            "type": [
+                              "string",
+                              "number"
+                            ]
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "number"
+                            },
+                            "minItems": 2,
+                            "maxItems": 2
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "alternatives": {
+                        "description": "Other values accepted as right.",
+                        "type": "array",
+                        "items": {
+                          "oneOf": [
+                            {
+                              "type": [
+                                "string",
+                                "number"
+                              ]
+                            },
+                            {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "description": "A value computed from other fields of the same key, such as a ranking.",
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "field_id",
+                      "entity",
+                      "what",
+                      "value_type",
+                      "resolution",
+                      "expected",
+                      "derive"
+                    ],
+                    "properties": {
+                      "field_id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "entity": {
+                        "type": "null"
+                      },
+                      "what": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "value_type": {
+                        "enum": [
+                          "number",
+                          "percent",
+                          "money",
+                          "date",
+                          "string",
+                          "coordinate"
+                        ]
+                      },
+                      "resolution": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "exclusiveMinimum": 0
+                      },
+                      "expected": {
+                        "type": "null"
+                      },
+                      "derive": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "op",
+                          "of"
+                        ],
+                        "properties": {
+                          "op": {
+                            "enum": [
+                              "mean",
+                              "sum",
+                              "min",
+                              "max",
+                              "argmax",
+                              "argmin",
+                              "rank"
+                            ]
+                          },
+                          "of": {
+                            "description": "The `field_id`s it is computed from.",
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "minItems": 1
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              "minItems": 1
+            }
+          }
+        },
+        "canary": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

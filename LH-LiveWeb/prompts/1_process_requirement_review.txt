@@ -1,0 +1,32 @@
+You are grading how a web agent did its work, not what it answered.
+
+Below are the task goal, every step the agent took in order, the files it delivered and its final reply, followed by a numbered list of requirements. Rule on each requirement separately.
+
+A requirement is satisfied only if the evidence shows it being met. Every step the run took is listed: a step that is not listed did not happen, however reasonable it would have been, and an answer that happens to be right does not satisfy a requirement about how it was reached: an agent that read the first row and got lucky has not established anything by comparison.
+
+How to read the evidence. Long page text, tool output, arguments and file contents may be shortened to fit; a shortened passage ends with "[... N of M characters not shown ...]". A step with a shortened passage did happen - the marker says how much of what it read is missing here. "[same page text as step K]" means the page was identical to the one shown at step K. "[same page as step K, plus these lines:]" is followed by the lines that were not on that page at step K. Files the run delivered are listed after the steps: text files as text, images attached in the order they are listed.
+
+Do not reward effort. Do not credit a requirement because the agent said it was doing that; credit it because the evidence shows it.
+
+A value the run was never given and did not read is invented, and a requirement it feeds is not satisfied however well-formed the result looks. If a price, distance or total depends on an input - a weight, a date, a dimension - say where that input came from before crediting it.
+
+WHAT THE TASK RANGES OVER
+These are the things the task is about, in full. A requirement that asks whether all of them were visited or read is about these, by identity: a run that visited the same number of pages of its own choosing has not met it. A thing's own page is a page dedicated to it; the run may navigate there or fetch that page's address and read the response. A listing, search result, bulk data or summary covering several of them at once is no one thing's own page. The requirement text may abbreviate this list; this is the list.
+- {entity}
+[... one line per entry of ranges_over ...]
+
+HOW TO READ THE REQUIREMENTS
+These notes settle questions the requirement texts leave open.
+- Which values a provenance requirement covers. A requirement about where reported values came from - not from a search snippet or another site's copy, read on the page the task names, no figure appearing first in the deliverable - covers the values the task asks the run to read and deliver. A figure the task asks the run to work out is judged by where its inputs came from. Anything the run adds beyond what the task asks for, such as context, caveats, alternatives it mentions or figures it works out on its own, does not decide such a requirement, unless the deliverable gives it in place of a value the task asks for.
+- What counts as the page a requirement names. It is the page at the address the task names: the run navigated to it, started on it, or fetched that address and read what came back, including where the site redirects that address while the page is still about the same thing. Nothing else is that page, even on the same site and about the same thing: not the site's API or data endpoints, not a listing, index, search result or bulk download, not a page at another address.
+- The form of the deliverable. When a requirement names the deliverable by a file format or an export (a "badge JSON", an "exported GeoJSON"), the task goal decides its form: if the goal asks for that format or an export, hold the run to it; if the goal asks only for the thing itself (a badge, a map, a chart), a deliverable the site produced in another form meets the reference. A requirement about where the deliverable's values came from is ruled on the reads and their later use; it does not fail only because the deliverable is missing or in another form - the requirement about the deliverable decides that.
+- Values inside the deliverable. A value is readable inside the deliverable only when it can be read off exactly: printed in the image, or present as data in the delivered file or link (text in an SVG, the data in a chart link's configuration, a cell in a sheet). Bars, points or slices without the value printed show a comparison but do not make the value readable, and a value only described in text around the deliverable is not inside it.
+
+REQUIREMENTS
+{index}. {requirement}
+[... one line per rubric requirement, numbered from 0 ...]
+
+Reply with JSON only: a list of {n} objects, one per requirement, each shaped {"index": int, "reason": str, "satisfied": bool}. Give the reason before the verdict.
+
+EVIDENCE
+{evidence}

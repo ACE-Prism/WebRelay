@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lh-liveweb.invalid/schemas/attempt_evidence.schema.json",
+  "type": "object",
+  "required": ["protocol", "coverage"],
+  "properties": {
+    "protocol": {"const": "attempt-evidence/v1"},
+    "coverage": {
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "observation.url",
+          "observation.screenshot",
+          "observation.html",
+          "observation.dom",
+          "tool.call",
+          "tool.result",
+          "artifact.reference",
+          "artifact.integrity"
+        ]
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["status", "observed", "expected"],
+        "properties": {
+          "status": {"enum": ["complete", "partial", "missing", "not_applicable"]},
+          "observed": {"type": "integer", "minimum": 0},
+          "expected": {"type": "integer", "minimum": 0},
+          "missing_refs": {
+            "type": "array",
+            "items": {"type": ["string", "integer"]}
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lh-liveweb.invalid/schemas/trajectory.schema.json",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "run_id",
+    "task_id",
+    "rollout_id",
+    "messages",
+    "tools",
+    "observations",
+    "artifact_refs",
+    "evidence",
+    "outcome",
+    "metadata"
+  ],
+  "properties": {
+    "schema_version": {"const": "trajectory/v1"},
+    "run_id": {"type": "string", "minLength": 1},
+    "task_id": {"type": "string", "minLength": 1},
+    "rollout_id": {"type": "string", "minLength": 1},
+    "messages": {"type": "array", "items": {"$ref": "#/$defs/message"}},
+    "tools": {"type": "array", "items": {"$ref": "#/$defs/tool"}},
+    "image": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["step_index", "native_step_ref", "url", "title", "screenshot_index"],
+        "properties": {
+          "step_index": {"type": "integer", "minimum": 0},
+          "native_step_ref": {"type": "string", "minLength": 1},
+          "url": {"type": ["string", "null"]},
+          "title": {"type": ["string", "null"]},
+          "screenshot_index": {"type": ["integer", "null"], "minimum": 0},
+          "screenshot_artifact_id": {"type": ["string", "null"]},
+          "html_artifact_id": {"type": ["string", "null"]},
+          "dom_artifact_id": {"type": ["string", "null"]},
+          "state_message_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+          "timestamp": {"type": ["string", "null"], "format": "date-time"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "captures": {
+      "type": "array",
+      "items": {"type": "object"}
+    },
+    "artifact_refs": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+    "context_segments": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["message_start", "message_end", "base_context"],
+        "properties": {
+          "message_start": {"type": "integer", "minimum": 0},
+          "message_end": {"type": "integer", "minimum": 0},
+          "base_context": {"type": "array", "items": {"$ref": "#/$defs/message"}}
+        },
+        "additionalProperties": false
+      }
+    },
+    "evidence": {"$ref": "attempt_evidence.schema.json"},
+    "outcome": {
+      "type": "object",
+      "required": ["status", "reason", "final_result", "self_reported_success", "errors", "exception"],
+      "properties": {
+        "status": {"enum": ["completed", "limit_reached", "timeout", "blocked", "runtime_error", "cancelled"]},
+        "reason": {"type": ["string", "null"]},
+        "final_result": {"type": ["string", "null"]},
+        "self_reported_success": {"type": ["boolean", "null"]},
+        "terminal_action_results": {"type": "array"},
+        "errors": {"type": "array"},
+        "exception": {"type": ["string", "null"]}
+      },
+      "additionalProperties": false
+    },
+    "metadata": {
+      "type": "object",
+      "required": ["capture", "provenance"],
+      "properties": {
+        "capture": {"type": "object"},
+        "provenance": {"type": "object"}
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "toolCall": {
+      "type": "object",
+      "required": ["id", "type", "function"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "type": {"const": "function"},
+        "function": {
+          "type": "object",
+          "required": ["name", "arguments"],
+          "properties": {
+            "name": {"type": "string", "minLength": 1},
+            "arguments": {"type": "object"}
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "message": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["role", "content"],
+          "properties": {
+            "role": {"enum": ["system", "user"]},
+            "content": {"$ref": "#/$defs/content"}
+          },
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "required": ["role", "content"],
+          "properties": {
+            "role": {"const": "assistant"},
+            "content": {"$ref": "#/$defs/content"},
+            "reasoning_content": {"type": ["string", "null"]},
+            "reasoning_signature": {"type": "string"},
+            "tool_calls": {"type": "array", "items": {"$ref": "#/$defs/toolCall"}}
+          },
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "required": ["role", "tool_call_id", "name", "content"],
+          "properties": {
+            "role": {"const": "tool"},
+            "tool_call_id": {"type": "string", "minLength": 1},
+            "name": {"type": "string", "minLength": 1},
+            "content": {"$ref": "#/$defs/content"}
+          },
+          "additionalProperties": true
+        }
+      ]
+    },
+    "tool": {
+      "type": "object",
+      "required": ["type", "function"],
+      "properties": {
+        "type": {"const": "function"},
+        "function": {
+          "type": "object",
+          "required": ["name", "parameters"],
+          "properties": {
+            "name": {"type": "string", "minLength": 1},
+            "description": {"type": "string"},
+            "parameters": {"type": "object"}
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "content": {
+      "oneOf": [
+        {"type": "string"},
+        {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "required": ["type", "text"],
+                "properties": {
+                  "type": {"const": "text"},
+                  "text": {"type": "string"}
+                },
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "required": ["type", "image_url"],
+                "properties": {
+                  "type": {"const": "image_url"},
+                  "image_url": {"type": "string", "minLength": 1}
+                },
+                "additionalProperties": false
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
